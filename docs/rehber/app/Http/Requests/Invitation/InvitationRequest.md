@@ -590,3 +590,20 @@ Eski satır 105, şunun üstünde: `'invitation.iban' => ['sometimes', 'nullable
 > harf kabul edilir; deger yazildigi gibi saklanir (Iban::isValid
 > kendi icinde normalize eder). max:34 kolonun boyu: dortlu
 > gruplanmis TR IBAN'i 32 karakter, sigar.
+
+### Faz 31
+
+`sectionRules()`: v2.2 bölümleri (K280–K282). Yedi `show*` bayrağı ve yedi içerik alanı:
+
+| Alan | Biçim | Sınır |
+|---|---|---|
+| `venueFeatures`, `eventFeatures` | `{items: [{key?, label?, note?}], note?}` | ≤20 öğe; `key` `[a-z0-9_]{1,40}`, yoksa `label` (≤60) zorunlu; `note` ≤120, genel not ≤500 |
+| `menu` | `{courses: [{title, items[]}], options[], note?}` | ≤10 kurs × ≤15 öğe (≤80); `options` ≤8, tekrarsız, ≤60 (`rsvps.menu_preference` sütunu kadar) |
+| `events` | `[{title, startsAt?, venue?, address?, mapUrl?, note?}]` | ≤6; `startsAt` `date` gibi duvar saati `Y-m-d\TH:i` (davetiyenin saat dilimi); `mapUrl` yalnızca http/https (10.19 ile aynı gerekçe) |
+| `faq` | `[{q, a?}]` | ≤20; soru ≤150, cevap ≤1000 |
+| `contacts` | `[{name, role?, phone, whatsapp?}]` | ≤4; telefon `tel:` ve `wa.me` bağlantısına girdiği için yalnızca rakam, `+`, boşluk, tire, parantez |
+| `accommodation` | `[{name, url?, distance?, note?}]` | ≤6; `url` http/https |
+
+Hazır özellik anahtarlarının listesi frontend'in malı (K281): backend yalnızca biçimi bilir, yeni hazır seçenek backend
+değişikliği istemez. `validated()` kuralı olmayan iç anahtarları atar; jsonb'ye yalnızca tanımlı alanlar yazılır.
+Paket kuralı yok (K282).

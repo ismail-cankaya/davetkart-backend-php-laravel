@@ -34,6 +34,10 @@ use Illuminate\Support\Facades\Config;
     'bank_name', 'account_holder', 'iban', 'gift_options',
     'rsvp_deadline', 'ask_menu_preference',
     'locale', 'text_overrides',
+    // Faz 31 (K280): v2.2 bölümleri.
+    'show_venue_features', 'show_event_features', 'show_menu', 'show_events',
+    'show_faq', 'show_contacts', 'show_accommodation',
+    'venue_features', 'event_features', 'menu', 'events', 'faq', 'contacts', 'accommodation',
 ])]
 class Invitation extends Model
 {
@@ -45,6 +49,21 @@ class Invitation extends Model
      * Cache temizleme buradan tetiklenir. Action'lardan ELLE firlatmak yerine
      * Ayrıntı: docs/rehber/app/Models/Invitation.md §K18-2
      */
+    /**
+     * Faz 31: veritabanı varsayılanının bellekteki eşi; yeni davetiyenin ilk yanıtı null yerine false döner.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'show_venue_features' => false,
+        'show_event_features' => false,
+        'show_menu' => false,
+        'show_events' => false,
+        'show_faq' => false,
+        'show_contacts' => false,
+        'show_accommodation' => false,
+    ];
+
     protected $dispatchesEvents = [
         'updated' => InvitationChanged::class,
         'deleted' => InvitationChanged::class,
@@ -83,6 +102,22 @@ class Invitation extends Model
             'show_rsvp' => 'boolean',
             'ask_menu_preference' => 'boolean',
             'has_custom_texts' => 'boolean',
+
+            // Faz 31 (K280): v2.2 bölümleri.
+            'show_venue_features' => 'boolean',
+            'show_event_features' => 'boolean',
+            'show_menu' => 'boolean',
+            'show_events' => 'boolean',
+            'show_faq' => 'boolean',
+            'show_contacts' => 'boolean',
+            'show_accommodation' => 'boolean',
+            'venue_features' => 'array',
+            'event_features' => 'array',
+            'menu' => 'array',
+            'events' => 'array',
+            'faq' => 'array',
+            'contacts' => 'array',
+            'accommodation' => 'array',
 
             // Faz 27.3 (K323): yalnızca Action'lar yazar (fillable değil).
             'pending_changes' => 'array',

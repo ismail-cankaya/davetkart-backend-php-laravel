@@ -81,6 +81,22 @@ final class InvitationPayloadResource extends JsonResource
             'locale' => $this->locale,
             'textOverrides' => (object) $this->text_overrides,
 
+            // Faz 31 (K280): v2.2 bölümleri. Nesneler yoksa null, listeler yoksa [].
+            'showVenueFeatures' => $this->show_venue_features,
+            'showEventFeatures' => $this->show_event_features,
+            'showMenu' => $this->show_menu,
+            'showEvents' => $this->show_events,
+            'showFaq' => $this->show_faq,
+            'showContacts' => $this->show_contacts,
+            'showAccommodation' => $this->show_accommodation,
+            'venueFeatures' => $this->venue_features,
+            'eventFeatures' => $this->event_features,
+            'menu' => $this->menu,
+            'events' => $this->events ?? [],
+            'faq' => $this->faq ?? [],
+            'contacts' => $this->contacts ?? [],
+            'accommodation' => $this->accommodation ?? [],
+
             // whenLoaded KULLANILMIYOR: sozlesme bu anahtari ZORUNLU kilar.
             // Iliski yuklenmemisse yerelde LazyLoadingViolation firlar — sessiz
             // yanlis veri yerine gurultulu hata. Gerekcesi kilavuz §5'te.

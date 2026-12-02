@@ -46,6 +46,21 @@ abstract class InvitationRequest extends FormRequest
         'askMenuPreference' => 'ask_menu_preference',
         'locale' => 'locale',
         'textOverrides' => 'text_overrides',
+        // Faz 31 (K280)
+        'showVenueFeatures' => 'show_venue_features',
+        'showEventFeatures' => 'show_event_features',
+        'showMenu' => 'show_menu',
+        'showEvents' => 'show_events',
+        'showFaq' => 'show_faq',
+        'showContacts' => 'show_contacts',
+        'showAccommodation' => 'show_accommodation',
+        'venueFeatures' => 'venue_features',
+        'eventFeatures' => 'event_features',
+        'menu' => 'menu',
+        'events' => 'events',
+        'faq' => 'faq',
+        'contacts' => 'contacts',
+        'accommodation' => 'accommodation',
     ];
 
     /** Yetki karari Policy'nin isi; controller authorizeResource ile cagirir. */
@@ -123,6 +138,78 @@ abstract class InvitationRequest extends FormRequest
             'invitation.timelineEvents.*.time' => ['nullable', 'string', 'date_format:H:i'],
             'invitation.timelineEvents.*.title' => ['nullable', 'string', 'max:120'],
             'invitation.timelineEvents.*.description' => ['nullable', 'string', 'max:1000'],
+
+            ...$this->sectionRules(),
+        ];
+    }
+
+    /**
+     * Faz 31 (K280, K281): v2.2 bölümleri. Hazır özellik anahtarının listesi frontend'in malı; burada biçim ve sınır.
+     * Ayrıntı: docs/rehber/app/Http/Requests/Invitation/InvitationRequest.md §Faz 31
+     *
+     * @return array<string, list<string>>
+     */
+    private function sectionRules(): array
+    {
+        $rules = [];
+        foreach (['showVenueFeatures', 'showEventFeatures', 'showMenu', 'showEvents', 'showFaq', 'showContacts', 'showAccommodation'] as $flag) {
+            $rules["invitation.{$flag}"] = ['sometimes', 'boolean'];
+        }
+
+        foreach (['venueFeatures', 'eventFeatures'] as $field) {
+            $base = "invitation.{$field}";
+            $rules += [
+                $base => ['sometimes', 'nullable', 'array'],
+                "{$base}.items" => ['sometimes', 'array', 'max:20'],
+                "{$base}.items.*" => ['array'],
+                "{$base}.items.*.key" => ['nullable', 'string', 'regex:/^[a-z0-9_]{1,40}$/', "required_without:{$base}.items.*.label"],
+                "{$base}.items.*.label" => ['nullable', 'string', 'max:60'],
+                "{$base}.items.*.note" => ['nullable', 'string', 'max:120'],
+                "{$base}.note" => ['sometimes', 'nullable', 'string', 'max:500'],
+            ];
+        }
+
+        return $rules + [
+            'invitation.menu' => ['sometimes', 'nullable', 'array'],
+            'invitation.menu.courses' => ['sometimes', 'array', 'max:10'],
+            'invitation.menu.courses.*' => ['array'],
+            'invitation.menu.courses.*.title' => ['required', 'string', 'max:60'],
+            'invitation.menu.courses.*.items' => ['sometimes', 'array', 'max:15'],
+            'invitation.menu.courses.*.items.*' => ['string', 'max:80'],
+            // LCV'deki seçim listesi; rsvps.menu_preference string(60) ile aynı sınır.
+            'invitation.menu.options' => ['sometimes', 'array', 'max:8'],
+            'invitation.menu.options.*' => ['string', 'distinct', 'max:60'],
+            'invitation.menu.note' => ['sometimes', 'nullable', 'string', 'max:300'],
+
+            // Duvar saati, `date` ile aynı biçim ve davetiyenin saat dilimi.
+            'invitation.events' => ['sometimes', 'nullable', 'array', 'max:6'],
+            'invitation.events.*' => ['array'],
+            'invitation.events.*.title' => ['required', 'string', 'max:80'],
+            'invitation.events.*.startsAt' => ['nullable', 'date_format:Y-m-d\TH:i'],
+            'invitation.events.*.venue' => ['nullable', 'string', 'max:180'],
+            'invitation.events.*.address' => ['nullable', 'string', 'max:255'],
+            'invitation.events.*.mapUrl' => ['nullable', 'string', 'url:http,https', 'max:2048'],
+            'invitation.events.*.note' => ['nullable', 'string', 'max:300'],
+
+            'invitation.faq' => ['sometimes', 'nullable', 'array', 'max:20'],
+            'invitation.faq.*' => ['array'],
+            'invitation.faq.*.q' => ['required', 'string', 'max:150'],
+            'invitation.faq.*.a' => ['nullable', 'string', 'max:1000'],
+
+            'invitation.contacts' => ['sometimes', 'nullable', 'array', 'max:4'],
+            'invitation.contacts.*' => ['array'],
+            'invitation.contacts.*.name' => ['required', 'string', 'max:80'],
+            'invitation.contacts.*.role' => ['nullable', 'string', 'max:60'],
+            // tel: ve wa.me bağlantısına girer: yalnızca rakam, baştaki +, boşluk, tire, parantez.
+            'invitation.contacts.*.phone' => ['required', 'string', 'regex:/^\+?[0-9 ()-]{7,20}$/'],
+            'invitation.contacts.*.whatsapp' => ['sometimes', 'boolean'],
+
+            'invitation.accommodation' => ['sometimes', 'nullable', 'array', 'max:6'],
+            'invitation.accommodation.*' => ['array'],
+            'invitation.accommodation.*.name' => ['required', 'string', 'max:120'],
+            'invitation.accommodation.*.url' => ['nullable', 'string', 'url:http,https', 'max:2048'],
+            'invitation.accommodation.*.distance' => ['nullable', 'string', 'max:40'],
+            'invitation.accommodation.*.note' => ['nullable', 'string', 'max:300'],
         ];
     }
 

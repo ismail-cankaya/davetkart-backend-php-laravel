@@ -45,6 +45,20 @@ final class InvitationResource extends JsonResource
         'ask_menu_preference' => 'askMenuPreference',
         'locale' => 'locale',
         'text_overrides' => 'textOverrides',
+        'show_venue_features' => 'showVenueFeatures',
+        'show_event_features' => 'showEventFeatures',
+        'show_menu' => 'showMenu',
+        'show_events' => 'showEvents',
+        'show_faq' => 'showFaq',
+        'show_contacts' => 'showContacts',
+        'show_accommodation' => 'showAccommodation',
+        'venue_features' => 'venueFeatures',
+        'event_features' => 'eventFeatures',
+        'menu' => 'menu',
+        'events' => 'events',
+        'faq' => 'faq',
+        'contacts' => 'contacts',
+        'accommodation' => 'accommodation',
     ];
 
     private bool $showBranding = true;

@@ -78,6 +78,13 @@ final class PublicInvitationResource extends JsonResource
             'showGallery' => $this->show_gallery,
             'showGift' => $this->show_gift,
             'showRSVP' => $this->show_rsvp,
+            'showVenueFeatures' => $this->show_venue_features,
+            'showEventFeatures' => $this->show_event_features,
+            'showMenu' => $this->show_menu,
+            'showEvents' => $this->show_events,
+            'showFaq' => $this->show_faq,
+            'showContacts' => $this->show_contacts,
+            'showAccommodation' => $this->show_accommodation,
 
             // Faz 10 (10.66 · K102): Elit'te "DavetKart ile hazırlandı" yok.
             'showBranding' => $this->showBranding,
@@ -116,9 +123,27 @@ final class PublicInvitationResource extends JsonResource
             $design += [
                 'rsvpDeadline' => $this->rsvp_deadline?->format('Y-m-d') ?? '',
                 'askMenuPreference' => $this->ask_menu_preference,
+                // Faz 31: LCV'nin menü seçenekleri, menü bölümü kapalı olsa da (boşsa frontend varsayılanı).
+                'menuOptions' => $this->ask_menu_preference ? ($this->menu['options'] ?? []) : [],
                 // K189 (FE-51): arayüz yükleme alanını bu bayrağa göre çizer.
                 'guestUploads' => Config::boolean('davetkart.guest_uploads.enabled'),
             ];
+        }
+
+        // Faz 31 (K280): aynı C4 kuralı — kapalı bölümün verisi gövdeye girmez.
+        $sections = [
+            'venueFeatures' => [$this->show_venue_features, $this->venue_features],
+            'eventFeatures' => [$this->show_event_features, $this->event_features],
+            'menu' => [$this->show_menu, $this->menu],
+            'events' => [$this->show_events, $this->events ?? []],
+            'faq' => [$this->show_faq, $this->faq ?? []],
+            'contacts' => [$this->show_contacts, $this->contacts ?? []],
+            'accommodation' => [$this->show_accommodation, $this->accommodation ?? []],
+        ];
+        foreach ($sections as $field => [$shown, $value]) {
+            if ($shown) {
+                $design[$field] = $value;
+            }
         }
 
         return $design;
