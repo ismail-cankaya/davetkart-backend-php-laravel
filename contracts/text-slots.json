@@ -5,6 +5,48 @@
     ],
     "maxOverrides": 120,
     "slots": {
+        "accommodation.eyebrow": {
+            "group": "accommodation",
+            "scope": "shared",
+            "maxLength": 40,
+            "multiline": false
+        },
+        "accommodation.heading": {
+            "group": "accommodation",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "accommodation.visit": {
+            "group": "accommodation",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "contacts.call": {
+            "group": "contacts",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "contacts.eyebrow": {
+            "group": "contacts",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "contacts.heading": {
+            "group": "contacts",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "contacts.whatsapp": {
+            "group": "contacts",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
         "countdown.days": {
             "group": "countdown",
             "scope": "shared",
@@ -1361,6 +1403,24 @@
             "maxLength": 56,
             "multiline": false
         },
+        "details.addToCalendar": {
+            "group": "details",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "details.calendarApple": {
+            "group": "details",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "details.calendarGoogle": {
+            "group": "details",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
         "details.dateLabel": {
             "group": "details",
             "scope": "shared",
@@ -1401,6 +1461,222 @@
             "group": "envelope",
             "scope": "category",
             "maxLength": 40,
+            "multiline": false
+        },
+        "eventinfo.eyebrow": {
+            "group": "eventinfo",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "eventinfo.heading": {
+            "group": "eventinfo",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "events.addToCalendar": {
+            "group": "events",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "events.directions": {
+            "group": "events",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "events.eyebrow": {
+            "group": "events",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "events.heading": {
+            "group": "events",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "faq.eyebrow": {
+            "group": "faq",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "faq.heading": {
+            "group": "faq",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "feature.accessible": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 40,
+            "multiline": false
+        },
+        "feature.adults-only": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "feature.air-conditioning": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.alcohol-free": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.alcohol-served": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.ceremony-jewelry": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.dj": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.dress-code": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.elevator": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.family-wedding": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.indoor": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.kids-area": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "feature.kids-welcome": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "feature.limited-space": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "feature.live-music": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.mixed-seating": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "feature.no-gifts": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "feature.no-parking": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.outdoor": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.parking": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.photos-welcome": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "feature.prayer-room": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.public-transport": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "feature.separate-seating": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "feature.shuttle": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.smoking-area": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "feature.unplugged": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "feature.valet": {
+            "group": "feature",
+            "scope": "shared",
+            "maxLength": 24,
             "multiline": false
         },
         "gallery.eyebrow": {
@@ -1697,6 +1973,18 @@
             "maxLength": 24,
             "multiline": false
         },
+        "menu.eyebrow": {
+            "group": "menu",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "menu.heading": {
+            "group": "menu",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
         "rsvp.appleCalendar": {
             "group": "rsvp",
             "scope": "shared",
@@ -1854,6 +2142,18 @@
             "group": "timeline",
             "scope": "category",
             "maxLength": 48,
+            "multiline": false
+        },
+        "venueinfo.eyebrow": {
+            "group": "venueinfo",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
+        "venueinfo.heading": {
+            "group": "venueinfo",
+            "scope": "shared",
+            "maxLength": 24,
             "multiline": false
         }
     }
