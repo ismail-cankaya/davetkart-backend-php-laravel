@@ -62,6 +62,10 @@ final class PublicInvitationResource extends JsonResource
 
             'venue' => $this->venue ?? '',
             'mapUrl' => $this->map_url ?? '',
+            'venueAddress' => $this->venue_address ?? '',
+            'venueLat' => $this->venue_lat,
+            'venueLng' => $this->venue_lng,
+            'venuePlaceId' => $this->venue_place_id ?? '',
 
             // K41: kolonu yok, preset_id'den turetilir.
             'phoneBackground' => $this->preset_id,

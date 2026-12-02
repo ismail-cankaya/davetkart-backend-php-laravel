@@ -35,7 +35,7 @@ her betik okuyabilir.
 | `X-Content-Type-Options` | `nosniff` | Nginx'in `mime.types` dosyası `.js`'i `application/javascript`, `.css`'i `text/css` diye sunuyor. Yani `nosniff` hiçbir dosyamızı kırmaz, yalnızca yanlış etiketlileri durdurur |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | Aynı sitede tam adres (uygulamanın kendi analizi için), dışarıya **yalnızca köken**. `/invite/<ULID>` yolu dışarı çıkmaz. API'nin `no-referrer`'ı daha sıkı; SPA'da onu seçmedik çünkü dış sağlayıcılar (Shopier formu) en azından kökeni görmeyi bekleyebilir. Bu değer zaten modern tarayıcıların varsayılanı; açıkça yazmak eski tarayıcıları da bağlar |
 | `X-Frame-Options` | `DENY` | Eski tarayıcılar için çerçeve yasağı. Uygulama kendi sayfasını hiçbir yerde çerçevelemiyor (envanter: tek `<iframe>` OSM haritası, o da **başkasını** çerçeveliyor), bu yüzden `SAMEORIGIN` değil `DENY` |
-| `Permissions-Policy` | `accelerometer=(self), gyroscope=(self), magnetometer=(), camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)` | §4. `()` = "kimse kullanamaz", `(self)` = "yalnızca bizim sayfamız" (içine gömülen yabancı çerçeve değil) |
+| `Permissions-Policy` | `accelerometer=(self), gyroscope=(self), magnetometer=(), camera=(), microphone=(), geolocation=(self), payment=(), usb=(), fullscreen=(self)` | §4. `()` = "kimse kullanamaz", `(self)` = "yalnızca bizim sayfamız" (içine gömülen yabancı çerçeve değil) |
 | `Content-Security-Policy` (zorlanan) | `frame-ancestors 'none'; base-uri 'self'; object-src 'none'` | §3 |
 | `Content-Security-Policy-Report-Only` | tam politika | §3 ve §5 |
 
@@ -62,14 +62,19 @@ Tam politikanın yönergeleri ve dayandığı envanter (Faz 18.6'da `src/` ve `i
 | Yönerge | Değer | Kim kullanıyor |
 |---|---|---|
 | `default-src` | `'self'` | Aşağıda ayrıca yazılmayan her tür (betik çalışanları, manifest…) yalnızca kendi kökenimizden |
-| `script-src` | `'self'` | Derleme çıktısında **satır içi betik yok** (`dist/index.html` yalnızca `<script src="/assets/…">`), paketlerde `eval` / `new Function` yok. Bu, CSP'nin en değerli satırı: bir XSS kendi betik dosyasını yükleyemez |
+| `script-src` | `'self' https://maps.googleapis.com https://*.gstatic.com` | Derleme çıktısında **satır içi betik yok** (`dist/index.html` yalnızca `<script src="/assets/…">`), paketlerde `eval` / `new Function` yok. Bu, CSP'nin en değerli satırı: bir XSS kendi betik dosyasını yükleyemez. Faz 31.8: Google Haritalar betikleri yalnız konum seçicide (tembel parça, anahtar varken) |
 | `style-src` | `'self' 'unsafe-inline'` | Yazı tipi CSS'i kendi alan adımızdan (`SEC-12`, Faz 19.17: `src/styles/fonts.css` ana CSS'te, şablon aileleri `/fonts/templates.css`). `'unsafe-inline'`: 11 şablon JSX içinde `<style>` öğesi çiziyor (ör. `DogumGunuMumlar`); onsuz bu şablonların stili düşüyor (yerelde ölçüldü, `style-src-elem inline`) |
 | `font-src` | `'self'` | Yazı tipi dosyaları `/fonts/<aile>/` altında (`SEC-12`); Google alan adları kaldırıldı, duman testi geri gelirse düşer |
-| `img-src` | `'self' data: blob: https://media.davetkart.com` | `data:image/svg+xml` dokular (9 dosya, `index.css`), `blob:` yükleme önizlemeleri (`compressImage.ts`, `useRsvpStore.ts`), galeri ve LCV fotoğrafları CloudFront'tan |
+| `img-src` | `'self' data: blob: https://media.davetkart.com https://*.googleapis.com https://*.gstatic.com https://*.google.com https://*.googleusercontent.com` | `data:image/svg+xml` dokular (9 dosya, `index.css`), `blob:` yükleme önizlemeleri (`compressImage.ts`, `useRsvpStore.ts`), galeri ve LCV fotoğrafları CloudFront'tan; Google harita karoları ve işaretçileri (Faz 31.8) |
 | `media-src` | `'self' blob: https://media.davetkart.com` | `/videos/*` (ana sayfa, şablon arka planları), LCV videoları (`rsvp_video`) |
-| `connect-src` | `'self'` | Bütün API çağrıları aynı kökende (`/api`); başka bir yere `fetch` yok |
-| `frame-src` | `https://www.openstreetmap.org` | Editördeki konum seçici (`MapPickerModal.tsx`) |
+| `connect-src` | `'self' https://maps.googleapis.com https://places.googleapis.com https://*.gstatic.com` | API çağrıları aynı kökende (`/api`); Faz 31.8: konum seçicinin harita ve yer araması (Places, New) istekleri |
+| `frame-src` | `https://www.openstreetmap.org https://www.google.com` | Anahtarsız konum seçici önizlemesi (OSM, `MapPickerModal.tsx`); misafir kartındaki dokununca yüklenen Google gömmesi (`Details.tsx`, Maps Embed) |
+| `worker-src` | `'self' blob:` | Google Haritalar karo işleyicisi `blob:` çalışan açar |
 | `object-src` | `'none'` | Eklenti yok |
+
+🔴 Faz 31.8: Google haritası Roboto yazı tipini `fonts.googleapis.com`'dan ister. SEC-12 duman testi bu alan adını başlıkta
+yasaklar, listeye eklenmez: seçicide yalnız bir rapor satırı düşer (rapor kipi, engellemez); zorlamaya geçilirken
+haritanın yazı tipi sistem yazı tipine düşer.
 | `base-uri` | `'self'` | `<base>` yok |
 | `form-action` | `'self' https://www.shopier.com` | Ödeme formu Shopier'e POST edilir (`submitProviderForm.ts`) |
 
@@ -80,7 +85,8 @@ Tam politikanın yönergeleri ve dayandığı envanter (Faz 18.6'da `src/` ve `i
 | `accelerometer`, `gyroscope` | `(self)` | 3D şablonlar telefon eğildikçe sahneyi döndürüyor (`shared/three/useTilt.ts` → `deviceorientation`, `useDeviceMotion.ts` → `devicemotion`). Chrome bu iki olayı bu iki izne bağlar |
 | `magnetometer` | `()` | Yalnızca pusula yönlü `deviceorientationabsolute` için gerekir; kullanılmıyor |
 | `fullscreen` | `(self)` | Önizlemedeki cihaz simülatörü tam ekrana geçebiliyor (`DeviceSimulator.tsx`) |
-| `camera`, `microphone`, `geolocation`, `payment`, `usb` | `()` | Hiçbiri kullanılmıyor. Konum seçici koordinatı elle alıyor, cihaz konumunu sormuyor. Kapalı olması, bir XSS'in ya da gömülü bir çerçevenin bunları istemesini de engeller |
+| `camera`, `microphone`, `payment`, `usb` | `()` | Hiçbiri kullanılmıyor. Kapalı olması, bir XSS'in ya da gömülü bir çerçevenin bunları istemesini de engeller |
+| `geolocation` | `(self)` | Faz 31.8 (K283): konum seçicideki "Konumumu kullan" (`GooglePlacePicker.tsx`). Yalnız kendi sayfamız; misafirdeki Google gömmesi çerçevesi istemez. `()` iken düğme sessizce hata verirdi |
 
 Listede yalnızca Chrome'un tanıdığı adlar var. Tanımadığı bir ad (ör. eski `interest-cohort`) her
 sayfada konsola `Unrecognized feature` hatası yazar; yerel denemede konsol temizdi. Panoya kopyalama

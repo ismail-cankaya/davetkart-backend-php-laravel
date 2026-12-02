@@ -79,7 +79,8 @@ check_spa() {
     expect_once "$h" x-content-type-options "nosniff"
     expect_once "$h" referrer-policy
     expect_once "$h" x-frame-options
-    expect_once "$h" permissions-policy
+    # Faz 31.8 (K283): "Konumumu kullan" icin konum izni kendi kokenimize acik.
+    expect_once "$h" permissions-policy "geolocation=(self)"
     expect_once "$h" content-security-policy "frame-ancestors"
     ! printf '%s\n' "$h" | grep -qiE 'fonts\.(googleapis|gstatic)\.com' || problems+=("CSP: Google Fonts alan adi (SEC-12)")
     # Tam politika ya rapor kipinde (gozlem donemi) ya da zorlaniyor (K175).

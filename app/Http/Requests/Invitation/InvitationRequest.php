@@ -30,6 +30,10 @@ abstract class InvitationRequest extends FormRequest
         'names' => 'names',
         'venue' => 'venue',
         'mapUrl' => 'map_url',
+        'venueAddress' => 'venue_address',
+        'venueLat' => 'venue_lat',
+        'venueLng' => 'venue_lng',
+        'venuePlaceId' => 'venue_place_id',
         'date' => 'event_at',
         'timezone' => 'timezone',
         'showEnvelope' => 'show_envelope',
@@ -95,6 +99,12 @@ abstract class InvitationRequest extends FormRequest
             // kabul ediyor (smb://, ms-settings://…); misafir tiklayinca
             // tarayici isletim sistemine uygulama actirir. Harita bir web sayfasidir.
             'invitation.mapUrl' => ['sometimes', 'nullable', 'string', 'url:http,https', 'max:2048'],
+            // Faz 31.8 (K283): haritadan seçilen yer. Enlem ve boylam birlikte gelir ya da hiç gelmez
+            // (`sometimes` yok: biri eksikken `required_with` öbürünü yine sorsun).
+            'invitation.venueAddress' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'invitation.venueLat' => ['nullable', 'numeric', 'between:-90,90', 'required_with:invitation.venueLng'],
+            'invitation.venueLng' => ['nullable', 'numeric', 'between:-180,180', 'required_with:invitation.venueLat'],
+            'invitation.venuePlaceId' => ['sometimes', 'nullable', 'string', 'max:255', 'regex:/^[A-Za-z0-9_-]+$/'],
             'invitation.date' => ['sometimes', 'nullable', 'date'],
 
             // K63: IANA saat dilimi kimligi. 'timezone' kurali degeri PHP'nin

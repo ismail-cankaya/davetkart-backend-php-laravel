@@ -38,6 +38,8 @@ use Illuminate\Support\Facades\Config;
     'show_venue_features', 'show_event_features', 'show_menu', 'show_events',
     'show_faq', 'show_contacts', 'show_accommodation',
     'venue_features', 'event_features', 'menu', 'events', 'faq', 'contacts', 'accommodation',
+    // Faz 31.8 (K283): mekânın haritadaki yeri.
+    'venue_address', 'venue_lat', 'venue_lng', 'venue_place_id',
 ])]
 class Invitation extends Model
 {
@@ -90,6 +92,10 @@ class Invitation extends Model
             'published_at' => 'immutable_datetime',
 
             'gift_options' => 'array',
+
+            // K283: decimal(9,6) sürücüden metin gelir; istemciye sayı gider.
+            'venue_lat' => 'float',
+            'venue_lng' => 'float',
 
             // Galerinin sirasi: media ULID'leri (2026_09_17 migration'i).
             'gallery_media_ids' => 'array',

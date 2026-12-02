@@ -607,3 +607,15 @@ Eski satır 105, şunun üstünde: `'invitation.iban' => ['sometimes', 'nullable
 Hazır özellik anahtarlarının listesi frontend'in malı (K281): backend yalnızca biçimi bilir, yeni hazır seçenek backend
 değişikliği istemez. `validated()` kuralı olmayan iç anahtarları atar; jsonb'ye yalnızca tanımlı alanlar yazılır.
 Paket kuralı yok (K282).
+
+## Faz 31.8 (K283) — mekân konumu
+
+| Alan | Kural |
+|---|---|
+| `venueAddress` | metin ≤255 |
+| `venueLat`, `venueLng` | sayı; −90…90 / −180…180; **birlikte** (`required_with`) |
+| `venuePlaceId` | ≤255, yalnız `[A-Za-z0-9_-]` (Google yer kimliği biçimi) |
+
+🔴 Enlem/boylam kurallarında `sometimes` yok: `sometimes` alan gelmeyince bütün kuralları atlar, yalnız biri gönderilince
+öbürünün `required_with`'i hiç çalışmazdı (testte 200 döndü). İkisi de gelmeyince `required_with` tetiklenmez, kısmi
+otomatik kayıt etkilenmez.

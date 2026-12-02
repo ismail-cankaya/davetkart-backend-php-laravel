@@ -144,6 +144,11 @@ Nginx mutantının yedisi bu betiği kırmızıya çevirdi (`FAZ-18.md` §18.6).
 | `/api/ping`: `strict-transport-security: 0 kez` | İstek HTTP üzerinden gitti ya da Laravel `$request->secure()`'u `false` görüyor (`fastcgi_params`'ta `HTTPS`) |
 | `curl: (60) SSL certificate problem` | Yerel sertifika kendinden imzalı: yalnızca yerelde `-k` |
 
+## Faz 31.8 (K283)
+
+SPA yanıtında `permissions-policy` artık `geolocation=(self)` içermeli (konum seçicinin "Konumumu kullan"ı);
+`()`'ye dönerse düğme sessizce hata verir ve duman testi `EKSIK` yazar.
+
 ## 9. Sözlük
 
 - **Duman testi (smoke test):** Bir dağıtımdan sonra "temel şeyler yerinde mi?" diye bakan hızlı, yüzeysel test.

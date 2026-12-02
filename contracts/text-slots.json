@@ -1445,6 +1445,18 @@
             "maxLength": 40,
             "multiline": false
         },
+        "details.mapTitle": {
+            "group": "details",
+            "scope": "shared",
+            "maxLength": 32,
+            "multiline": false
+        },
+        "details.showMap": {
+            "group": "details",
+            "scope": "shared",
+            "maxLength": 24,
+            "multiline": false
+        },
         "details.venueLabel": {
             "group": "details",
             "scope": "shared",
